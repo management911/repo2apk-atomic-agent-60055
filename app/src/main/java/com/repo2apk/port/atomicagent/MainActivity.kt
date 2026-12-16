@@ -72,7 +72,7 @@ fun AtomicAgentApp() {
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color(0xFF1F2937),
                     titleContentColor = Color.White,
-                    actionIconColor = Color.White
+                    actionIconContentColor = Color.White
                 )
             )
         },
@@ -100,7 +100,7 @@ fun AtomicAgentApp() {
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White
                         )
-                    );
+                    )
                     IconButton(
                         onClick = {
                             if (messageInput.isNotBlank()) {
