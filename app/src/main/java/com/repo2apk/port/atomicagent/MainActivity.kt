@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
@@ -44,7 +45,6 @@ class MainActivity : ComponentActivity() {
 
 data class ChatMessage(val sender: String, val text: String, val time: String)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AtomicAgentApp() {
     var messageInput by remember { mutableStateOf("") }
@@ -57,24 +57,35 @@ fun AtomicAgentApp() {
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Atomic Agent - لوحة التحكم المحلية") },
-                actions = {
-                    IconButton(onClick = {
-                        modelStatus = "جاري إعادة ضبط النموذج والذاكرة..."
-                    }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "إعادة تحميل")
+            Surface(
+                color = Color(0xFF1F2937),
+                shadowElevation = 4.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Atomic Agent - لوحة التحكم",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row {
+                        IconButton(onClick = {
+                            modelStatus = "جاري إعادة ضبط النموذج والذاكرة..."
+                        }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "إعادة تحميل", tint = Color.White)
+                        }
+                        IconButton(onClick = {}) {
+                            Icon(Icons.Default.Settings, contentDescription = "الإعدادات", tint = Color.White)
+                        }
                     }
-                    IconButton(onClick = {}) {
-                        Icon(Icons.Default.Settings, contentDescription = "الإعدادات")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF1F2937),
-                    titleContentColor = Color.White,
-                    actionIconContentColor = Color.White
-                )
-            )
+                }
+            }
         },
         bottomBar = {
             Surface(
@@ -109,7 +120,6 @@ fun AtomicAgentApp() {
                                 val userQuery = messageInput
                                 messageInput = ""
                                 
-                                // محاكاة رد الوكيل المحلي
                                 chatList.add(
                                     ChatMessage(
                                         "الوكيل",
@@ -134,7 +144,6 @@ fun AtomicAgentApp() {
                 .background(Color(0xFF111827))
                 .padding(innerPadding)
         ) {
-            // شريط حالة النظام
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -152,7 +161,6 @@ fun AtomicAgentApp() {
                 }
             }
 
-            // قائمة المحادثة والنشاط
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
